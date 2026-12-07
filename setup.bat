@@ -19,5 +19,5 @@ git config merge.unityyamlmerge.driver "\"%UNITY_SLASH%/Editor/Data/Tools/UnityY
 git update-index --skip-worktree ProjectSettings/ProjectVersion.txt
 
 echo [OK] Unity SmartMerge configured with: %UNITY_DIR%
-echo [OK] Git LFS enabled & ProjectVersion.txt locked locally.
+echo [OK] Git LFS enabled and ProjectVersion.txt locked locally.
 pause
