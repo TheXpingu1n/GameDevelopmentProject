@@ -1,0 +1,42 @@
+name: Auto-Revert Version & Package Drift
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ProjectSettings/ProjectVersion.txt'
+      - 'Packages/manifest.json'
+      - 'Packages/packages-lock.json'
+
+permissions:
+  contents: write
+
+jobs:
+  revert-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore locked Unity version and packages
+        run: |
+          BEFORE_SHA="${{ github.event.before }}"
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] || [ -z "$BEFORE_SHA" ]; then
+            exit 0
+          fi
+          git config user.name "Repo Guard"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout "$BEFORE_SHA" -- ProjectSettings/ProjectVersion.txt Packages/manifest.json Packages/packages-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-restore locked Unity version and packages [skip ci]"
+            git push
+          fi
+
+      - name: Alert if other ProjectSettings changed
+        run: |
+          CHANGED=$(git diff --name-only "${{ github.event.before }}" HEAD -- ProjectSettings/ | grep -v "ProjectSettings/ProjectVersion.txt" || true)
+          if [ -n "$CHANGED" ]; then
+              echo "::warning::ProjectSettings modified: $CHANGED"
+              exit 1
+          fi
