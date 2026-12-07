@@ -24,4 +24,4 @@
 - **Before opening Unity:** Always pull the latest changes (`git pull --rebase origin main` or **Fetch + Pull** in GitHub Desktop).
 - **Before committing:** Always press `Ctrl+S` in Unity so `.unity` and `.prefab` changes serialize to disk.
 - **Never force push:** `git push --force` is blocked on `main`.
-- **Zero AI Policy:** No AI-generated code, assets, or documentation is permitted in this repository[cite: 3].
+- **Zero AI Policy:** No AI-generated code, assets, or documentation is permitted in this repository.
