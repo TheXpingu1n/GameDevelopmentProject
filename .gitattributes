@@ -169,3 +169,9 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+
+# Cross-OS Script Line Endings
+*.sh                    text eol=lf
+*.bat                   text eol=crlf
+*.cs                    text diff=csharp eol=lf
