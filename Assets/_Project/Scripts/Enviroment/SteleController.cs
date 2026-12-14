@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [System.Serializable]
 public class RuneLine
@@ -17,7 +18,7 @@ public class SteleController : MonoBehaviour
 
     [Header("Rune Setup")]
     public RuneLine[] runeLines;
-    public float maxHitDistance = 0.4f;
+    public float maxHitDistance = 0.2f;
     public float angleTolerance = 5f;
 
     [Header("Integrity & Cracks")]
@@ -25,6 +26,12 @@ public class SteleController : MonoBehaviour
     public GameObject[] crackObjects;
     public GameObject intactSteleMesh;
     public GameObject shatteredSteleGroup;
+    public float explosionForce = 200f;
+    public float explosionRadius = 3f;
+
+    [Header("Game Events")]
+    public UnityEvent onSteleCompleted;
+    public UnityEvent onSteleShattered;
 
     [Header("Debug Testing (Remove after integration)")]
     public float testPower = 50f;
@@ -33,6 +40,7 @@ public class SteleController : MonoBehaviour
     private float currentIntegrity;
     private int currentCrackIndex = 0;
     private bool isShattered = false;
+    private bool isCompleted = false;
 
     private void Start()
     {
@@ -74,9 +82,8 @@ public class SteleController : MonoBehaviour
             {
                 int nearestIdx = FindNearestUncarvedLine(hit.point);
                 float angleToSend = (autoMatchAngleInTest && nearestIdx != -1)
-                ? runeLines[nearestIdx].lineRenderer.transform.localEulerAngles.z
-                : 0f;
-
+                    ? runeLines[nearestIdx].lineRenderer.transform.localEulerAngles.z
+                    : 0f;
 
                 EvaluateStrike(hit.point, angleToSend, testPower);
             }
@@ -86,7 +93,7 @@ public class SteleController : MonoBehaviour
     // Main entry point for the player's chisel script
     public void EvaluateStrike(Vector3 hitPoint, float chiselAngle, float powerValue)
     {
-        if (isShattered) return;
+        if (isShattered || isCompleted) return;
 
         // Power too weak: no carve, no damage
         if (powerValue < 45f)
@@ -159,7 +166,6 @@ public class SteleController : MonoBehaviour
         return bestIndex;
     }
 
-
     private void CarveLine(int index)
     {
         if (index < 0 || index >= runeLines.Length || runeLines[index].isCarved)
@@ -187,6 +193,7 @@ public class SteleController : MonoBehaviour
 
     private void ShatterStele()
     {
+        if (isShattered) return;
         isShattered = true;
 
         if (intactSteleMesh != null)
@@ -198,21 +205,42 @@ public class SteleController : MonoBehaviour
                 runeLines[i].lineRenderer.gameObject.SetActive(false);
         }
 
+        // Hide all crack meshes so they don't float in mid-air
+        for (int i = 0; i < crackObjects.Length; i++)
+        {
+            if (crackObjects[i] != null)
+                crackObjects[i].SetActive(false);
+        }
+
         if (shatteredSteleGroup != null)
+        {
             shatteredSteleGroup.SetActive(true);
 
+            // Add outward explosion force and random spin to each rock piece
+            Rigidbody[] pieces = shatteredSteleGroup.GetComponentsInChildren<Rigidbody>();
+            foreach (Rigidbody rb in pieces)
+            {
+                rb.AddExplosionForce(explosionForce, transform.position, explosionRadius, 0.5f);
+                rb.AddTorque(Random.insideUnitSphere * 150f);
+            }
+        }
+
         Debug.Log("Stele Shattered!");
+        onSteleShattered?.Invoke();
     }
 
     private void CheckCompletion()
     {
+        if (isCompleted) return;
+
         for (int i = 0; i < runeLines.Length; i++)
         {
             if (!runeLines[i].isCarved)
                 return;
         }
 
+        isCompleted = true;
         Debug.Log("ALU Inscription Complete!");
+        onSteleCompleted?.Invoke();
     }
 }
-
