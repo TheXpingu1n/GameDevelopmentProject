@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 [System.Serializable]
 public class RuneLine
@@ -60,6 +61,12 @@ public class SteleController : MonoBehaviour
     }
     private void Update()
     {
+        // Ignore clicks while paused or when clicking on UI (e.g. the pause button).
+        if (PauseMenu.IsPaused)
+            return;
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
+
         if (Input.GetMouseButtonDown(0) && !isShattered)
         {
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
