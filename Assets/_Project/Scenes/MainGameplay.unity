@@ -1908,7 +1908,7 @@ MonoBehaviour:
   lampOilDrainPerSec: 2
   requireCoverZoneToHide: 0
   visualBody: {fileID: 2143684577}
-  startingStrikes: 9
+  startingStrikes: 11
   onLampOilChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -8080,6 +8080,10 @@ MonoBehaviour:
   stele: {fileID: 5200764008212364665}
   player: {fileID: 305625460}
   dayNight: {fileID: 637161068}
+  timeMultiplier: 2
+  strikeMultiplier: 50
+  oilMultiplier: 3
+  scoreText: {fileID: 0}
 --- !u!4 &1480890018
 Transform:
   m_ObjectHideFlags: 0

@@ -77,6 +77,7 @@ public class SteleController : MonoBehaviour
             shatteredSteleGroup.SetActive(false);
 
         onPowerMeterActiveChanged?.Invoke(false);
+        onIntegrityChanged?.Invoke(currentIntegrity);
     }
     private void Update()
     {
