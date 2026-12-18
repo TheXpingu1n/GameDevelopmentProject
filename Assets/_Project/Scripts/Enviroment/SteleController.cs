@@ -21,6 +21,9 @@ public class SteleController : MonoBehaviour
     public RuneLine[] runeLines;
     public float maxHitDistance = 0.2f;
     public float angleTolerance = 5f;
+    public float maxCarveDistance = 10f;
+    public LayerMask steleHitMask = ~0;
+    public float powerOscillationSpeed = 80f;
 
     [Header("Stele Health & Shatter")]
     public float maxIntegrity = 100f;
@@ -33,11 +36,25 @@ public class SteleController : MonoBehaviour
     [Header("Events")]
     public UnityEvent onSteleCompleted;
     public UnityEvent onSteleShattered;
+    public UnityEvent onCleanStrike;
+    public UnityEvent onOverStrike; 
+    public UnityEvent<bool> onPowerMeterActiveChanged;
+    public UnityEvent<float> onPowerValueChanged;
+    public UnityEvent<float> onIntegrityChanged;
+
+    [Header("Optional Player Link")]
+    public PlayerController player;
 
     private float currentIntegrity;
     private int crackIndex;
     private bool isShattered;
-    private bool isCompleted;
+    public bool isCompleted;
+    public float CurrentIntegrity => currentIntegrity;
+    private bool isAimingPower;
+    private float powerTimer;
+    private float currentPower;
+    private Vector3 pendingHitPoint;
+    private float pendingChiselAngle;
 
     private void Start()
     {
@@ -58,34 +75,83 @@ public class SteleController : MonoBehaviour
 
         if (shatteredSteleGroup != null)
             shatteredSteleGroup.SetActive(false);
+
+        onPowerMeterActiveChanged?.Invoke(false);
     }
     private void Update()
     {
-        // Ignore clicks while paused or when clicking on UI (e.g. the pause button).
         if (PauseMenu.IsPaused)
             return;
+
+        if (isAimingPower)
+        {
+            powerTimer += Time.deltaTime;
+            currentPower = Mathf.PingPong(powerTimer * powerOscillationSpeed, 100f);
+            onPowerValueChanged?.Invoke(currentPower);
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                CancelPowerAim();
+                EvaluateStrike(pendingHitPoint, pendingChiselAngle, currentPower);
+            }
+            else if (Input.GetMouseButtonDown(1))
+            {
+                CancelPowerAim();
+            }
+            return;
+        }
+
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
 
-        if (Input.GetMouseButtonDown(0) && !isShattered)
+        if (player != null && player.IsLookingBack)
+            return;
+
+        if (Input.GetMouseButtonDown(0) && !isShattered && !isCompleted && Camera.main != null)
         {
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-            if (Physics.Raycast(ray, out RaycastHit hit))
+            if (player != null && !player.HasStrikesRemaining)
+                return;
+
+            Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            if (Physics.Raycast(ray, out RaycastHit hit, maxCarveDistance, steleHitMask, QueryTriggerInteraction.Ignore))
             {
                 int nearest = FindNearestUncarvedLine(hit.point);
-                float angle = nearest != -1
-                    ? runeLines[nearest].lineRenderer.transform.localEulerAngles.z
-                    : 0f;
-
-                EvaluateStrike(hit.point, angle, 50f);
+                if (nearest != -1)
+                {
+                    pendingHitPoint = hit.point;
+                    pendingChiselAngle = runeLines[nearest].lineRenderer.transform.localEulerAngles.z;
+                    StartPowerAim();
+                }
             }
         }
+    }
+
+    private void StartPowerAim()
+    {
+        isAimingPower = true;
+        powerTimer = 0f;
+        currentPower = 0f;
+        if (player != null) player.SetCarvingLocked(true);
+        onPowerMeterActiveChanged?.Invoke(true);
+        onPowerValueChanged?.Invoke(0f);
+    }
+
+    private void CancelPowerAim()
+    {
+        isAimingPower = false;
+        if (player != null) player.SetCarvingLocked(false);
+        onPowerMeterActiveChanged?.Invoke(false);
     }
 
 
     public void EvaluateStrike(Vector3 hitPoint, float chiselAngle, float powerValue)
     {
         if (isShattered || isCompleted) return;
+        if (player != null && !player.HasStrikesRemaining) return;
+
+        // Deduct 1 strike for every hammer swing (if linked to PlayerController)
+        if (player != null)
+            player.ConsumeStrikes(1);
 
         // Ignore weak hits
         if (powerValue < 45f) return;
@@ -118,6 +184,7 @@ public class SteleController : MonoBehaviour
         if (powerValue >= 65f && targetLine.bindrunePartnerIndex != -1)
             CarveLine(targetLine.bindrunePartnerIndex);
 
+        onCleanStrike?.Invoke();
         CheckCompletion();
     }
 
@@ -159,6 +226,7 @@ public class SteleController : MonoBehaviour
     private void ApplyCrack(float damage)
     {
         currentIntegrity -= damage;
+        onOverStrike?.Invoke();
 
         if (crackIndex < crackObjects.Length && crackObjects[crackIndex] != null)
         {
@@ -168,6 +236,8 @@ public class SteleController : MonoBehaviour
 
         if (currentIntegrity <= 0f)
             ShatterStele();
+
+        onIntegrityChanged?.Invoke(Mathf.Max(0f, currentIntegrity));
     }
 
     private void ShatterStele()

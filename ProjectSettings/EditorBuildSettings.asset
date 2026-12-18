@@ -9,17 +9,23 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: 8f2d0a94d6bc349cb91458e37d01dbc8
+  - enabled: 1
     path: Assets/_Project/Scenes/Main_Master.unity
     guid: 07dd94993d233ad42a366afedd87e4f3
   - enabled: 1
-    path: Assets/_Project/Scenes/Main_Enviroment.unity
+    path: Assets/_Project/Scenes/MainGameplay.unity
     guid: 9be95d6ad3d5af4458b3745fa84c4f42
   - enabled: 1
-    path: Assets/_Project/Scenes/Main_Gameplay.unity
-    guid: 1a0a2457696d605439c581ca92f1f406
+    path: Assets/_Project/Scenes/ControlsMenu.unity
+    guid: b801450a72995bae387f0b91c6c31c70
   - enabled: 1
-    path: Assets/_Project/Scenes/Main_UI.unity
-    guid: 76e5d1025b56f4045a9a8b138e719103
+    path: Assets/_Project/Scenes/LoseMenu.unity
+    guid: 6c380200abcd1fd31a6bad39e0cee383
+  - enabled: 1
+    path: Assets/_Project/Scenes/WinMenu.unity
+    guid: 4f5305154f762bed8b6ff1cf196c8174
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

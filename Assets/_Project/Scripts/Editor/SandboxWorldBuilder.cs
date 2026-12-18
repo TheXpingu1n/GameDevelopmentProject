@@ -84,8 +84,8 @@ public static class SandboxWorldBuilder
 
         Scene scene = SceneManager.GetActiveScene();
 
-        if (!File.Exists(MainMenuScenePath))
-            CreateMainMenuScene();
+        //if (!File.Exists(MainMenuScenePath))
+        //    CreateMainMenuScene();
         SceneManager.SetActiveScene(scene);
         EnsureInBuildSettings(SandboxScenePath, MainMenuScenePath);
 
@@ -112,7 +112,7 @@ public static class SandboxWorldBuilder
             return;
 
         Scene active = SceneManager.GetActiveScene();
-        CreateMainMenuScene();
+        //CreateMainMenuScene();
         if (active.IsValid())
             SceneManager.SetActiveScene(active);
         EnsureInBuildSettings(SandboxScenePath, MainMenuScenePath);
@@ -812,23 +812,23 @@ public static class SandboxWorldBuilder
 
     // Main menu scene & build settings
 
-    private static void CreateMainMenuScene()
-    {
-        EnsureFolder(Path.GetDirectoryName(MainMenuScenePath).Replace('\\', '/'));
-        Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+    //private static void CreateMainMenuScene()
+    //{
+    //    EnsureFolder(Path.GetDirectoryName(MainMenuScenePath).Replace('\\', '/'));
+    //    Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
 
-        var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
-        Camera cam = camGo.GetComponent<Camera>();
-        cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = new Color(0.06f, 0.05f, 0.045f);
-        SceneManager.MoveGameObjectToScene(camGo, scene);
+    //    var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
+    //    Camera cam = camGo.GetComponent<Camera>();
+    //    cam.clearFlags = CameraClearFlags.SolidColor;
+    //    cam.backgroundColor = new Color(0.06f, 0.05f, 0.045f);
+    //    SceneManager.MoveGameObjectToScene(camGo, scene);
 
-        var menu = new GameObject("MainMenu", typeof(MainMenu));
-        SceneManager.MoveGameObjectToScene(menu, scene);
+    //    var menu = new GameObject("MainMenu", typeof(MainMenu));
+    //    SceneManager.MoveGameObjectToScene(menu, scene);
 
-        EditorSceneManager.SaveScene(scene, MainMenuScenePath);
-        EditorSceneManager.CloseScene(scene, true);
-    }
+    //    EditorSceneManager.SaveScene(scene, MainMenuScenePath);
+    //    EditorSceneManager.CloseScene(scene, true);
+    //}
 
     private static void EnsureInBuildSettings(params string[] paths)
     {

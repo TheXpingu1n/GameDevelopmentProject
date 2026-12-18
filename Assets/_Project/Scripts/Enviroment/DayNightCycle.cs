@@ -43,10 +43,17 @@ public class DayNightCycle : MonoBehaviour
     private Material originalSkybox;
     private Material skyboxInstance;
     private float baseSkyExposure = 1f;
+    public float RemainingSeconds => Mathf.Max(0f, cycleDuration - elapsed);
 
     private void Awake()
     {
         sun = GetComponent<Light>();
+    }
+
+    public void SubtractTime(float seconds)
+    {
+        elapsed = Mathf.Clamp(elapsed + seconds, 0f, cycleDuration);
+        Apply();
     }
 
     private void OnEnable()

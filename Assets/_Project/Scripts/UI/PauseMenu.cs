@@ -87,6 +87,8 @@ public class PauseMenu : MonoBehaviour
 
     private static void ResetTime()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         Time.timeScale = 1f;
         AudioListener.pause = false;
         IsPaused = false;
