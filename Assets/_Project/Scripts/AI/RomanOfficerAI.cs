@@ -21,6 +21,7 @@ public class RomanOfficerAI : MonoBehaviour
     [SerializeField] private Transform exitPoint;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip hornWarningClip;
+    [SerializeField] private Animator animator;
 
     [Header("Cycle & Speeds")]
     [SerializeField] private float cycleInterval = 45f;
@@ -99,6 +100,8 @@ public class RomanOfficerAI : MonoBehaviour
                 UpdateDeparting();
                 break;
         }
+        animator.SetFloat("Speed", agent.velocity.magnitude);
+        animator.SetBool("IsScanning", state == OfficerState.Scanning);
     }
 
     private void EnterWaiting(float initialDelay = -1f)
@@ -247,9 +250,15 @@ public class RomanOfficerAI : MonoBehaviour
     private bool CanSeePlayer()
     {
         if (player == null) return false;
+
         float distance = Vector3.Distance(transform.position, player.transform.position);
+        float effectiveRange = player.TorchOn ? visualDetectionRadius : visualDetectionRadius * 0.5f;
         bool exposed = !player.IsHiding || player.TorchOn;
-        return distance < visualDetectionRadius && exposed;
+
+        if (distance >= effectiveRange || !exposed)
+            return false;
+
+        return true;
     }
 
     private void UpdateLampWarning(float distToStele)

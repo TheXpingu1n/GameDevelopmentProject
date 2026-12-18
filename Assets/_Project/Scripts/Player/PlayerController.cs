@@ -103,11 +103,12 @@ public class PlayerController : MonoBehaviour
         UpdateLookBackInput();
         LookAround();
 
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            if (!requireCoverZoneToHide || InCoverZone || IsHiding)
-                SetHiding(!IsHiding);
-        }
+        //Debug and test lines
+        //if (Input.GetKeyDown(KeyCode.H))
+        //{
+        //    if (!requireCoverZoneToHide || InCoverZone || IsHiding)
+        //        SetHiding(!IsHiding);
+        //}
 
         if (Input.GetKeyDown(KeyCode.T))
         {
@@ -231,7 +232,10 @@ public class PlayerController : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Cover"))
+        {
             InCoverZone = true;
+            SetHiding(true);
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -239,8 +243,7 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Cover"))
         {
             InCoverZone = false;
-            if (requireCoverZoneToHide && IsHiding)
-                SetHiding(false);
+            SetHiding(false);
         }
     }
 }

@@ -169,7 +169,7 @@ public class GameplayHUD : MonoBehaviour
         if (player == null) return;
         oilText.text = $"Lamp Oil: {Mathf.CeilToInt(player.LampOil)}% [{(player.TorchOn ? "ON" : "OFF")}]";
     }
-    private void UpdateStance(bool hiding) => stanceText.text = hiding ? "Stance: HIDING [H]" : "Stance: Standing [H]";
+    private void UpdateStance(bool hiding) => stanceText.text = hiding ? "Stance: HIDING (In Cover)" : "Stance: Exposed (Find Cover)";
     private void UpdateSuspicion(float val) => suspicionText.text = $"Patrol Suspicion: {Mathf.RoundToInt(val)}%";
     private void SetLampWarning(bool active) => lampWarningOverlay.enabled = active;
     private void SetPowerBarVisible(bool active) => powerBarRoot.SetActive(active);

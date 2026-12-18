@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class SceneFlowManager : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class SceneFlowManager : MonoBehaviour
 
     [Header("Menu Behavior")]
     [SerializeField] private bool unlockCursorOnStart = true;
+    [SerializeField] private float endGameDelay = 2f;
 
     [Header("Optional Gameplay Check")]
     [SerializeField] private SteleController stele;
@@ -34,9 +36,9 @@ public class SceneFlowManager : MonoBehaviour
 
     private bool CanClickMenuButton() => Time.unscaledTime - menuOpenTime >= 0.35f;
 
-    public void LoadMainMenu() => LoadSingle(mainMenuScene);
-    public void LoadControls() => LoadSingle(controlsScene);
-    public void LoadGameplay() => LoadSingle(gameplayScene);
+    public void LoadMainMenu() { if (CanClickMenuButton()) LoadSingle(mainMenuScene); }
+    public void LoadControls() { if (CanClickMenuButton()) LoadSingle(controlsScene); }
+    public void LoadGameplay() { if (CanClickMenuButton()) LoadSingle(gameplayScene); }
     public void LoadWin() => EndGame(winScene);
 
     public void LoadLose() => EndGame(loseScene);
@@ -62,6 +64,12 @@ public class SceneFlowManager : MonoBehaviour
     {
         if (gameEnded) return;
         gameEnded = true;
+        StartCoroutine(LoadAfterDelay(targetScene));
+    }
+
+    private IEnumerator LoadAfterDelay(string targetScene)
+    {
+        yield return new WaitForSecondsRealtime(endGameDelay);
         LoadSingle(targetScene);
     }
 
