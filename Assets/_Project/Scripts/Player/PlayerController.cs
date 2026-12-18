@@ -110,7 +110,7 @@ public class PlayerController : MonoBehaviour
         //        SetHiding(!IsHiding);
         //}
 
-        if (Input.GetKeyDown(KeyCode.T))
+        if (Input.GetKeyDown(KeyCode.E))
         {
             if (TorchOn || LampOil > 0f)
                 SetTorch(!TorchOn);

@@ -313,7 +313,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Controls
+  m_text: How To Play
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ceb9d189b671069ccb73fbb566af02ba, type: 2}
   m_sharedMaterial: {fileID: -7488799313352453862, guid: ceb9d189b671069ccb73fbb566af02ba, type: 2}

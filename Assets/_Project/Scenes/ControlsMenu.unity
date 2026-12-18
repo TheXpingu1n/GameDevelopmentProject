@@ -503,7 +503,7 @@ MonoBehaviour:
 
     Q (Hold) : Look Behind You
 
-    T : Toggle Torch (Uses Oil)
+    E : Toggle Torch (Uses Oil)
 
     Walk
     into Cover Zone : Hide Automatically
@@ -522,8 +522,8 @@ MonoBehaviour:
     HOW TO PLAY
 
     Goal: Carve
-    all rune lines on the stone stele before night falls, your 9 strikes run out,
-    or the stone shatters.'
+    all rune lines on the stone stele before night falls and oil ends, your 11 strikes
+    run out, or the stone shatters.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 479fae1f3fd6dcd2b92145f8ca94d210, type: 2}
   m_sharedMaterial: {fileID: -7488799313352453862, guid: 479fae1f3fd6dcd2b92145f8ca94d210, type: 2}
@@ -589,7 +589,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: -7.029251, z: 0, w: -45.06526}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -894,6 +894,8 @@ MonoBehaviour:
   unlockCursorOnStart: 1
   endGameDelay: 2
   stele: {fileID: 0}
+  player: {fileID: 0}
+  dayNight: {fileID: 0}
 --- !u!1 &1640798899
 GameObject:
   m_ObjectHideFlags: 0
@@ -1192,7 +1194,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 182, y: -41}
+  m_AnchoredPosition: {x: 189, y: -20}
   m_SizeDelta: {x: 350, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1935033396
@@ -1233,7 +1235,11 @@ MonoBehaviour:
 
     When you hear the
     patrol horn, turn OFF your torch (T) and step into a Cover Zone to hide. If caught
-    or exposed, you lose 2 Strikes and 15s of Daylight!'
+    or exposed, you lose 2 Strikes and 15s of Daylight!
+
+
+    Score Is measured after
+    winning depending on strikes, oil and time left.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 479fae1f3fd6dcd2b92145f8ca94d210, type: 2}
   m_sharedMaterial: {fileID: -7488799313352453862, guid: 479fae1f3fd6dcd2b92145f8ca94d210, type: 2}
@@ -1299,7 +1305,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: -46.997116}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

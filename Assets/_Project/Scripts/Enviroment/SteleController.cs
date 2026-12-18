@@ -149,16 +149,17 @@ public class SteleController : MonoBehaviour
         if (isShattered || isCompleted) return;
         if (player != null && !player.HasStrikesRemaining) return;
 
-        // Deduct 1 strike for every hammer swing (if linked to PlayerController)
-        if (player != null)
-            player.ConsumeStrikes(1);
-
-        // Ignore weak hits
-        if (powerValue < 45f) return;
+        // Ignore weak hits (still costs 1 strike)
+        if (powerValue < 45f)
+        {
+            if (player != null) player.ConsumeStrikes(1);
+            return;
+        }
 
         if (powerValue >= 75f)
         {
             ApplyCrack(25f);
+            if (player != null) player.ConsumeStrikes(1);
             return;
         }
 
@@ -166,6 +167,7 @@ public class SteleController : MonoBehaviour
         if (targetIndex == -1)
         {
             ApplyCrack(15f);
+            if (player != null) player.ConsumeStrikes(1);
             return;
         }
 
@@ -176,6 +178,7 @@ public class SteleController : MonoBehaviour
         if (angleDiff > angleTolerance)
         {
             ApplyCrack(15f);
+            if (player != null) player.ConsumeStrikes(1);
             return;
         }
 
@@ -186,6 +189,10 @@ public class SteleController : MonoBehaviour
 
         onCleanStrike?.Invoke();
         CheckCompletion();
+
+        // Consume the strike AFTER CheckCompletion() so winning on your final strike counts as a Win
+        if (player != null)
+            player.ConsumeStrikes(1);
     }
 
     private int FindNearestUncarvedLine(Vector3 hitPoint)

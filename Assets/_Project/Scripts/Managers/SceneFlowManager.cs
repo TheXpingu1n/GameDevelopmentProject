@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using TMPro;
 
 public class SceneFlowManager : MonoBehaviour
 {
@@ -17,6 +18,17 @@ public class SceneFlowManager : MonoBehaviour
 
     [Header("Optional Gameplay Check")]
     [SerializeField] private SteleController stele;
+    [SerializeField] private PlayerController player;
+    [SerializeField] private DayNightCycle dayNight;
+
+    [Header("Score Settings")]
+    [SerializeField] private float timeMultiplier = 2f;
+    [SerializeField] private float strikeMultiplier = 50f;
+    [SerializeField] private float oilMultiplier = 3f;
+    [SerializeField] private TMP_Text scoreText;
+
+    public static int LastScore { get; private set; }
+    public static string LastScoreBreakdown { get; private set; }
 
     private float menuOpenTime;
     private bool gameEnded;
@@ -32,6 +44,21 @@ public class SceneFlowManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
+
+        if (scoreText != null)
+            scoreText.text = LastScoreBreakdown;
+    }
+
+    private void Update()
+    {
+        if (gameEnded || player == null || dayNight == null)
+            return;
+
+        if (stele != null && stele.isCompleted)
+            return;
+
+        if (dayNight.IsNight && player.LampOil <= 0f)
+            EndGame(loseScene);
     }
 
     private bool CanClickMenuButton() => Time.unscaledTime - menuOpenTime >= 0.35f;
@@ -64,7 +91,23 @@ public class SceneFlowManager : MonoBehaviour
     {
         if (gameEnded) return;
         gameEnded = true;
+        CalculateAndSaveScore();
         StartCoroutine(LoadAfterDelay(targetScene));
+    }
+
+    private void CalculateAndSaveScore()
+    {
+        int timeLeft = dayNight != null ? Mathf.CeilToInt(dayNight.RemainingSeconds) : 0;
+        int strikesLeft = player != null ? player.RemainingStrikes : 0;
+        int oilLeft = player != null ? Mathf.CeilToInt(player.LampOil) : 0;
+
+        int timePts = Mathf.RoundToInt(timeLeft * timeMultiplier);
+        int strikePts = Mathf.RoundToInt(strikesLeft * strikeMultiplier);
+        int oilPts = Mathf.RoundToInt(oilLeft * oilMultiplier);
+
+        LastScore = timePts + strikePts + oilPts;
+        LastScoreBreakdown = $"Score: {LastScore}";
+        //LastScoreBreakdown = $"Score: {LastScore}\nTime ({timeLeft}s x {timeMultiplier}) + Strikes ({strikesLeft} x {strikeMultiplier}) + Oil ({oilLeft}% x {oilMultiplier})";
     }
 
     private IEnumerator LoadAfterDelay(string targetScene)

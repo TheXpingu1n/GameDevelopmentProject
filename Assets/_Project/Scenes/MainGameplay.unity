@@ -3946,19 +3946,7 @@ MonoBehaviour:
   duskFogColor: {r: 0.55, g: 0.33, b: 0.25, a: 1}
   onNightFell:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1480890017}
-        m_TargetAssemblyTypeName: SceneFlowManager, Assembly-CSharp
-        m_MethodName: LoadLose
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &643332496
 GameObject:
   m_ObjectHideFlags: 0
@@ -8087,8 +8075,11 @@ MonoBehaviour:
   gameplayScene: MainGameplay
   winScene: WinMenu
   loseScene: LoseMenu
-  unlockCursorOnStart: 1
+  unlockCursorOnStart: 0
+  endGameDelay: 2
   stele: {fileID: 5200764008212364665}
+  player: {fileID: 305625460}
+  dayNight: {fileID: 637161068}
 --- !u!4 &1480890018
 Transform:
   m_ObjectHideFlags: 0
