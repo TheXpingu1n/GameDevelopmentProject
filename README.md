@@ -1,26 +1,46 @@
-# Game Development Project
+<div align="center">
 
-## Overview
+# 🏛️ Game Development Project
 
-This repository contains a Unity 6 game project developed for the Game Design and Implementation course at FCIS-ASU. It includes a first-person gameplay scene, a time-based day/night cycle, stealth and torch management, runic carving objectives, Roman officer patrol AI, and menu scenes.
+### A Unity stealth and rune-carving game
+
+[![Unity](https://img.shields.io/badge/Unity-6000.3.25f1-222C37?logo=unity&logoColor=white)](https://unity.com/)
+[![Render Pipeline](https://img.shields.io/badge/URP-Universal_Render_Pipeline-5C8DBC)](https://unity.com/srp/universal)
+[![Platform](https://img.shields.io/badge/Game-First_Person-steelblue)](Assets/_Project/Scenes/MainGameplay.unity)
+
+[Overview](#-overview) · [Features](#-features) · [Installation](#-prerequisites--installation) · [Usage](#-usage-examples) · [Structure](#-project-structure) · [Team Rules](#-team-git--unity-workflow-rules)
+
+</div>
+
+---
+
+## 📖 Overview
+
+> This repository contains a Unity 6 game project developed for the **Game Design and Implementation** course at **FCIS-ASU**.
+
+It includes a first-person gameplay scene, a time-based day/night cycle, stealth and torch management, runic carving objectives, Roman officer patrol AI, and menu scenes.
 
 The project uses Unity `6000.3.25f1`, the Universal Render Pipeline, Unity Input System, and NavMesh-based AI.
 
-## Features
+---
 
-- First-person movement with jumping and mouse look
-- Torch control with limited lamp oil
-- Cover-based hiding behavior
-- Temporary look-back control
-- Rune carving with a timed power meter, chisel strikes, and stele integrity
-- Clean-strike and over-strike feedback, including stele cracking and shattering
-- Roman officer patrol, scanning, alert, and departure states using NavMesh
-- Day/night lighting, fog, ambient, skybox, and audio effects
-- Main menu, controls menu, win, lose, and pause menu scenes
-- End-of-game score calculation based on remaining time, strikes, and lamp oil
-- Unity Editor world-generation and sandbox tools
+## ✨ Features
 
-## Prerequisites & Installation
+| System | Included gameplay |
+| :--- | :--- |
+| **Movement** | First-person movement, jumping, mouse look, and temporary look-back |
+| **Stealth** | Cover-based hiding, torch control, and limited lamp oil |
+| **Rune carving** | Timed power meter, chisel strikes, bind-rune partners, and stele integrity |
+| **Strike feedback** | Clean-strike effects, cracking, over-strikes, and stele shattering |
+| **Enemy AI** | Roman officer patrol, scanning, alert, and departure states using NavMesh |
+| **World atmosphere** | Dynamic day/night lighting, fog, ambient values, skybox, and audio |
+| **Menus** | Main menu, controls, pause, win, and lose scenes |
+| **Scoring** | Score from remaining time, strikes, and lamp oil |
+| **Content tools** | Unity Editor world-generation tools and sandbox scenes |
+
+---
+
+## 🧰 Prerequisites & Installation
 
 ### Prerequisites
 
@@ -29,16 +49,16 @@ The project uses Unity `6000.3.25f1`, the Universal Render Pipeline, Unity Input
 - Git
 - Git LFS
 
-The repository includes setup scripts for configuring Git LFS and Unity SmartMerge.
+> The repository includes setup scripts for configuring Git LFS and Unity SmartMerge.
 
-### Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/TheXpingu1n/GameDevelopmentProject.git
 cd GameDevelopmentProject
 ```
 
-### Run the Setup Script
+### 2. Run the Setup Script
 
 On macOS or Linux:
 
@@ -56,7 +76,7 @@ The scripts look for Unity under:
 
 They enable Git LFS, configure UnityYAMLMerge, and mark `ProjectSettings/ProjectVersion.txt` with `skip-worktree` locally.
 
-### Open in Unity
+### 3. Open in Unity
 
 1. Open Unity Hub.
 2. Choose **Add project from disk**.
@@ -64,7 +84,9 @@ They enable Git LFS, configure UnityYAMLMerge, and mark `ProjectSettings/Project
 4. Open it with Unity `6000.3.25f1`.
 5. Open `Assets/_Project/Scenes/MainMenu.unity` or `Assets/_Project/Scenes/MainGameplay.unity`.
 
-## Usage Examples
+---
+
+## 🎮 Usage Examples
 
 ### Play the Game
 
@@ -101,7 +123,9 @@ Aim at an uncarved rune line and start a strike with the left mouse button. A po
 
 Editor scripts in `Assets/_Project/Scripts/Editor/` provide world-building, mesh, and texture tools in Unity's Editor. Open the relevant sandbox scene under `Assets/_Project/Scenes/Sandboxes/` before experimenting.
 
-## Project Structure
+---
+
+## 🗂️ Project Structure
 
 ```text
 Assets/
@@ -123,7 +147,9 @@ setup.sh          macOS/Linux Git LFS and SmartMerge setup
 setup.bat         Windows Git LFS and SmartMerge setup
 ```
 
-# Team Git & Unity Workflow Rules
+---
+
+# 🤝 Team Git & Unity Workflow Rules
 
 ## 1. Scene & Prefab Architecture (Defense Layer 1)
 - Do **not** build everything in a single monolithic scene. Work inside your assigned Additive Scene:
